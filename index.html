@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11121a">
+  <meta name="description" content="ติดตามผลงานและสนับสนุน Paca3150">
+  <title>Paca3150 — Support my work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand-mark" href="#" aria-label="หน้าแรก">X<span>•</span></a>
+      <div class="top-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <button class="icon-button" id="shareButton" type="button" aria-label="แชร์เว็บไซต์" title="แชร์เว็บไซต์">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="profile">
+      <div class="avatar-wrap">
+        <img id="avatar" class="avatar" src="assets/avatar.svg" alt="รูปโปรไฟล์ XTER comic">
+        <span class="online-dot" aria-label="Creator page"></span>
+      </div>
+      <p class="eyebrow">ILLUSTRATION · COMIC · CREATOR</p>
+      <h1 id="creatorName">XTER comic</h1>
+      <p id="tagline" class="tagline">ช่องทางติดตามผลงานและสนับสนุนการสร้างสรรค์</p>
+      <div class="socials" id="socialLinks" aria-label="Social media"></div>
+    </section>
+
+    <section class="content">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LINK COLLECTION</p>
+          <h2>Find me & support my work</h2>
+        </div>
+        <span class="link-count" id="linkCount">04 LINKS</span>
+      </div>
+      <div class="feature-card" id="featuredCard">
+        <a class="feature-image-link" id="featuredImageLink" href="#" target="_blank" rel="noopener noreferrer">
+          <img id="featuredImage" src="assets/feature.svg" alt="Featured work">
+          <span class="image-overlay"><span>FEATURED</span><span class="arrow">↗</span></span>
+        </a>
+        <div class="feature-info">
+          <div><span class="pill">LATEST / FEATURED</span><h3 id="featuredTitle">Featured artwork</h3><p id="featuredDescription">ผลงานแนะนำจาก XTER comic</p></div>
+          <a class="text-link" id="featuredAction" href="#" target="_blank" rel="noopener noreferrer">เปิดดู <span>↗</span></a>
+        </div>
+      </div>
+      <div class="link-list" id="linkList"></div>
+    </section>
+
+    <footer class="footer">
+      <p>THANK YOU FOR YOUR SUPPORT</p>
+      <span>Made with care by <strong id="footerName">XTER comic</strong></span>
+      <small>© <span id="year"></span> · All rights reserved</small>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

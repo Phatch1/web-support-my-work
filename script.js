@@ -2,12 +2,30 @@
   "use strict";
   const config = window.SITE_CONFIG || {};
   const $ = (id) => document.getElementById(id);
+  const DEFAULT_IMAGE = "assets/Profineimage.png";
+
   const safeUrl = (value) => {
     try {
       const url = new URL(value, window.location.href);
       return ["http:", "https:"].includes(url.protocol) ? url.href : "#";
     } catch { return "#"; }
   };
+
+  const encodeAssetPath = (path) => {
+    if (!path) return DEFAULT_IMAGE;
+    return encodeURI(path);
+  };
+
+  const applyImageWithFallback = (imgEl, srcValue) => {
+    const targetSrc = encodeAssetPath(srcValue || DEFAULT_IMAGE);
+    imgEl.onerror = () => {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = encodeAssetPath(DEFAULT_IMAGE);
+    };
+    imgEl.src = targetSrc;
+  };
+
   const makeLink = (url, className, label) => {
     const a = document.createElement("a");
     a.href = safeUrl(url);
@@ -22,7 +40,7 @@
   $("footerName").textContent = config.creatorName || "Creator";
   $("tagline").textContent = config.tagline || "";
   $("year").textContent = new Date().getFullYear();
-  $("avatar").src = config.avatar || "assets/avatar.svg";
+  applyImageWithFallback($("avatar"), config.avatar || DEFAULT_IMAGE);
 
   const socials = $("socialLinks");
   (config.socials || []).forEach(item => {
@@ -39,7 +57,7 @@
   const featured = config.featured || {};
   $("featuredTitle").textContent = featured.title || "Featured";
   $("featuredDescription").textContent = featured.description || "";
-  $("featuredImage").src = featured.image || "assets/feature.svg";
+  applyImageWithFallback($("featuredImage"), featured.image || DEFAULT_IMAGE);
   $("featuredImageLink").href = safeUrl(featured.url);
   $("featuredAction").href = safeUrl(featured.url);
 
@@ -52,7 +70,7 @@
     icon.className = "link-icon";
     if (item.image) {
       const img = document.createElement("img");
-      img.src = item.image;
+      applyImageWithFallback(img, item.image);
       img.alt = "";
       icon.append(img);
     } else {

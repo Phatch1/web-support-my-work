@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   creatorName: "Paca3150",
   tagline: "@Pacasaiko · ช่องทางติดตามผลงานและสนับสนุน",
-  avatar: "assets/avatar.svg",
+  avatar: "assets/Profineimage.png",
 
   socials: [
     { name: "X", symbol: "𝕏", url: "https://x.com/Pacasaiko", label: "@Pacasaiko" },

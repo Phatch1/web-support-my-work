@@ -274,4 +274,39 @@
     } catch {}
   });
 
+
+
+
+  // CYBER SCROLL PROGRESS
+  const progress = make("div", "scroll-progress");
+  const progressBar = make("div", "scroll-progress-bar");
+
+  progress.append(progressBar);
+  document.body.append(progress);
+
+  let ticking = false;
+
+  function updateScrollProgress() {
+    const scrollTop = window.scrollY;
+    const scrollHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    progressBar.style.width = `${percentage}%`;
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+
 })();

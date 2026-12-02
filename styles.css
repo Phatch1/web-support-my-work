@@ -1224,3 +1224,109 @@ img {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+
+/* =========================================
+   PACA3150 // CYBER GAMING SCROLLBAR
+========================================= */
+
+:root {
+  --scroll-track: #080d18;
+  --scroll-blue: #398bff;
+  --scroll-glow: rgba(57, 139, 255, .65);
+  --scroll-thumb: #398bff;
+}
+
+/* Light Mode */
+:root.light {
+  --scroll-track: #eaf2fb;
+  --scroll-blue: #176ee4;
+  --scroll-glow: rgba(23, 110, 228, .4);
+  --scroll-thumb: #176ee4;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* Chromium / Edge */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-left: 1px solid var(--line);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--blue-bright),
+    var(--scroll-blue),
+    #1553a5
+  );
+  border: 2px solid var(--scroll-track);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--scroll-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #65b5ff;
+  box-shadow:
+    0 0 5px #398bff,
+    0 0 12px #398bff,
+    0 0 22px var(--scroll-glow);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #9edcff;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
+}
+
+/* =========================================
+   TOP CYBER SCROLL PROGRESS
+========================================= */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #176ee4,
+    #398bff,
+    #9edcff
+  );
+  box-shadow:
+    0 0 5px #398bff,
+    0 0 12px #398bff,
+    0 0 22px rgba(57, 139, 255, .7);
+}
+
+/* =========================================
+   CYBER SELECTION
+========================================= */
+
+::selection {
+  background: #398bff;
+  color: #ffffff;
+}

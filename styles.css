@@ -453,9 +453,9 @@ img {
 
 .section-heading {
   display: grid;
-  grid-template-columns: 125px 1fr auto;
+  grid-template-columns: 5px 1fr auto;
   align-items: end;
-  gap: 25px;
+  gap: 1px;
   margin-bottom: 42px;
 }
 

@@ -1,72 +1,198 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11121a">
-  <meta name="description" content="ติดตามผลงานและสนับสนุน Paca3150">
-  <title>Paca3150 — Support my work</title>
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Paca3150 — Digital Art Archive, Illustration and Comics">
+  <title>PACA3150 // DIGITAL ARCHIVE</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="scanline"></div>
 
-  <main class="page-shell">
-    <header class="topbar">
-      <a class="brand-mark" href="#" aria-label="หน้าแรก">X<span>•</span></a>
-      <div class="top-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-        </button>
-        <button class="icon-button" id="shareButton" type="button" aria-label="แชร์เว็บไซต์" title="แชร์เว็บไซต์">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>
-        </button>
-      </div>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">P.</span>
+      <span>PACA3150<small>CREATIVE ARCHIVE</small></span>
+    </a>
 
-    <section class="profile">
-      <div class="avatar-wrap">
-        <img id="avatar" class="avatar" src="assets/Profineimage.png" alt="รูปโปรไฟล์ Paca Saiko">
-        <span class="online-dot" aria-label="Creator page"></span>
+    <nav class="main-nav" id="mainNav">
+      <a href="#works"><i>01</i> WORKS</a>
+      <a href="#fanart"><i>02</i> FANART</a>
+      <a href="#profile"><i>03</i> PROFILE</a>
+      <a href="#commercial"><i>04</i> COMMERCIAL</a>
+    </nav>
+
+    <div class="top-actions">
+      <span class="online"><b></b> SYSTEM ONLINE</span>
+      <button id="themeToggle" class="icon-button" aria-label="Toggle theme">◐</button>
+      <button id="menuToggle" class="icon-button menu-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-grid"></div>
+
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="crosshair">✳</span> INDEPENDENT CREATOR / DIGITAL ARTIST</div>
+
+        <h1>
+          CREATE<br>
+          <span>YOUR</span> WORLD<span class="blue-dot">.</span>
+        </h1>
+
+        <p class="hero-description" id="heroDescription">
+          Illustration / Comic / Digital Creation
+        </p>
+
+        <div class="hero-cta">
+          <a class="button button-primary" href="#works">EXPLORE ARCHIVE <span>↗</span></a>
+          <a class="button button-ghost" href="#commercial">SUPPORT THE CREATOR</a>
+        </div>
+
+        <div class="hero-bottom">
+          <span>ARCHIVE NO. 3150</span>
+          <span>THAILAND // ONLINE</span>
+          <span>EST. DIGITAL ERA</span>
+        </div>
       </div>
-      <p class="eyebrow">ILLUSTRATION · COMIC · CREATOR</p>
-      <h1 id="creatorName">XTER comic</h1>
-      <p id="tagline" class="tagline">ช่องทางติดตามผลงานและสนับสนุนการสร้างสรรค์</p>
-      <div class="socials" id="socialLinks" aria-label="Social media"></div>
+
+      <div class="hero-art">
+        <div class="art-frame">
+          <div class="frame-top"><span>FIG. 001</span><span>PERSONAL DATA</span></div>
+          <img id="heroImage" src="assets/Profineimage.png" alt="Paca3150">
+          <div class="frame-bottom">
+            <span id="heroHandle">@Pacasaiko</span>
+            <span>◈ CREATOR PROFILE</span>
+          </div>
+        </div>
+        <div class="hero-stamp">PACA<br>3150</div>
+        <div class="hero-side-label">VISUAL DATABASE — TH/01</div>
+      </div>
+
+      <div class="hero-watermark">3150</div>
+      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
     </section>
 
-    <section class="content">
+    <div class="ticker" aria-label="Creator specialties">
+      <div class="ticker-track">
+        <span>ILLUSTRATION</span><b>✳</b><span>DIGITAL ART</span><b>✳</b>
+        <span>COMIC</span><b>✳</b><span>CREATIVE WORKS</span><b>✳</b>
+        <span>ILLUSTRATION</span><b>✳</b><span>DIGITAL ART</span><b>✳</b>
+        <span>COMIC</span><b>✳</b><span>CREATIVE WORKS</span><b>✳</b>
+      </div>
+    </div>
+
+    <section class="section works-section" id="works">
       <div class="section-heading">
+        <div class="section-index">01 / ARCHIVE</div>
         <div>
-          <p class="eyebrow">LINK COLLECTION</p>
-          <h2>Find me & support my work</h2>
+          <p class="eyebrow">SELECTED COLLECTION</p>
+          <h2>THE <span>WORKS</span></h2>
         </div>
-        <span class="link-count" id="linkCount">04 LINKS</span>
+        <p class="heading-note">A selection of visual experiments,<br>illustrations and creative projects.</p>
       </div>
-      <div class="feature-card" id="featuredCard">
-        <a class="feature-image-link" id="featuredImageLink" href="#" target="_blank" rel="noopener noreferrer">
-          <img id="featuredImage" src="assets/Profineimage.png" alt="Featured work">
-          <span class="image-overlay"><span>FEATURED</span><span class="arrow">↗</span></span>
-        </a>
-        <div class="feature-info">
-          <div><span class="pill">LATEST / FEATURED</span><h3 id="featuredTitle">Featured artwork</h3><p id="featuredDescription">ผลงานแนะนำจาก XTER comic</p></div>
-          <a class="text-link" id="featuredAction" href="#" target="_blank" rel="noopener noreferrer">เปิดดู <span>↗</span></a>
-        </div>
+
+      <div class="filter-bar">
+        <span class="filter-label">FILTER /</span>
+        <div id="workFilters" class="filters"></div>
+        <span class="item-count" id="workCount">00 ITEMS</span>
       </div>
-      <div class="link-list" id="linkList"></div>
+
+      <div class="work-grid" id="workGrid"></div>
     </section>
 
-    <footer class="footer">
-      <p>THANK YOU FOR YOUR SUPPORT</p>
-      <span>Made with care by <strong id="footerName">XTER comic</strong></span>
-      <small>© <span id="year"></span> · All rights reserved</small>
-    </footer>
+    <section class="fanart-section" id="fanart">
+      <div class="fanart-inner">
+        <div class="section-heading">
+          <div class="section-index">02 / FANART</div>
+          <div>
+            <p class="eyebrow">FAN CREATION DATABASE</p>
+            <h2>FAN<span>ART</span></h2>
+          </div>
+          <p class="heading-note">Characters, worlds<br>and things I admire.</p>
+        </div>
+        <div class="fanart-grid" id="fanartGrid"></div>
+        <div class="section-footer">
+          <span>END OF FANART DATA</span>
+          <a href="https://www.pixiv.net/users/35461216" target="_blank" rel="noopener">VIEW ON PIXIV ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-section section" id="profile">
+      <div class="section-index">03 / CREATOR DATA</div>
+      <div class="profile-layout">
+        <div class="profile-portrait">
+          <div class="portrait-code">USER_ID // 3150</div>
+          <img id="profileImage" src="assets/Profineimage.png" alt="Paca3150 profile">
+          <div class="portrait-caption">IDENTITY VERIFIED <span>●</span></div>
+        </div>
+
+        <div class="profile-info">
+          <p class="eyebrow">ABOUT THE CREATOR</p>
+          <h2 id="creatorName">PACA3150</h2>
+          <div class="profile-handle" id="profileHandle">@Pacasaiko</div>
+          <p class="profile-bio" id="creatorBio">
+            Independent creator focusing on illustration, comics and digital artwork.
+          </p>
+
+          <div class="skill-list" id="skillList"></div>
+
+          <div class="profile-socials" id="profileSocials"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="commercial-section section" id="commercial">
+      <div class="section-heading">
+        <div class="section-index">04 / CONNECTION</div>
+        <div>
+          <p class="eyebrow">SUPPORT & CONNECT</p>
+          <h2>JOIN THE <span>MISSION</span></h2>
+        </div>
+        <p class="heading-note">Every bit of support<br>keeps the creativity alive.</p>
+      </div>
+
+      <div class="commercial-intro">
+        <span class="signal-icon">◈</span>
+        <p>LIKE WHAT YOU SEE?<br><strong>SUPPORT MY NEXT CREATION.</strong></p>
+      </div>
+
+      <div class="support-grid" id="supportGrid"></div>
+
+      <div class="contact-strip">
+        <span>FOLLOW THE SIGNAL</span>
+        <span>THANK YOU FOR YOUR SUPPORT <b>♥</b></span>
+        <span>PACA3150 // END TRANSMISSION</span>
+      </div>
+    </section>
   </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <a class="brand" href="#home">
+      <span class="brand-mark">P.</span>
+      <span>PACA3150<small>DIGITAL ARCHIVE</small></span>
+    </a>
+    <p>MADE WITH CREATIVITY // THAILAND</p>
+    <span>© <span id="year"></span> PACA3150</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lightboxClose" aria-label="Close preview">×</button>
+    <div class="lightbox-meta">ARCHIVE VIEWER // IMAGE PREVIEW</div>
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox-title" id="lightboxTitle"></div>
+  </div>
+
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

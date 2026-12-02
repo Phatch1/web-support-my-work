@@ -1,59 +1,106 @@
-/*
-  Paca3150 / @Pacasaiko
-  แก้ไขข้อมูล ลิงก์ และรูปภาพของเว็บไซต์ได้จากไฟล์นี้
-*/
+
 window.SITE_CONFIG = {
   creatorName: "Paca3150",
-  tagline: "@Pacasaiko · ช่องทางติดตามผลงานและสนับสนุน",
-  avatar: "assets/Profineimage.png",
+  handle: "@Pacasaiko",
 
-  socials: [
-    { name: "X", symbol: "𝕏", url: "https://x.com/Pacasaiko", label: "@Pacasaiko" },
-    { name: "Pixiv", symbol: "P", url: "https://www.pixiv.net/users/35461216", label: "Pixiv" }
+  description: "Independent creator exploring illustration, comics and digital art.",
+
+  profileImage: "assets/Profineimage.png",
+
+  skills: [
+    "DIGITAL ILLUSTRATION",
+    "COMIC & VISUAL STORY",
+    "CHARACTER ART",
+    "CREATIVE PROJECTS"
   ],
 
-  featured: {
-    title: "Paca3150 on Pixiv",
-    description: "ติดตามภาพประกอบและผลงานบน Pixiv",
-    image: "assets/feature.svg",
-    url: "https://www.pixiv.net/users/35461216"
-  },
-
-  links: [
+  socials: [
     {
-      title: "FANBOX",
-      description: "ติดตามผลงานและสนับสนุนผ่าน Pixiv FANBOX",
-      symbol: "F",
-      url: "https://pacasaiko.fanbox.cc/",
-      type: "support"
-    },
-    {
-      title: "Patreon",
-      description: "สนับสนุนผลงานผ่าน Patreon",
-      symbol: "P",
-      url: "https://www.patreon.com/cw/Paca3150",
-      type: "support"
-    },
-    {
-      title: "Ganknow",
-      description: "สนับสนุนและติดตามคอนเทนต์บน Ganknow",
-      symbol: "G",
-      url: "https://ganknow.com/paca3150",
-      type: "support"
-    },
-    {
-      title: "Pixiv",
-      description: "ดูภาพประกอบและผลงานทั้งหมด",
-      symbol: "P",
-      url: "https://www.pixiv.net/users/35461216",
-      type: "portfolio"
-    },
-    {
-      title: "X / @Pacasaiko",
-      description: "ติดตามข่าวสารและอัปเดตล่าสุด",
-      symbol: "𝕏",
+      name: "X / TWITTER",
       url: "https://x.com/Pacasaiko",
-      type: "social"
+      code: "SOCIAL_01"
+    },
+    {
+      name: "PIXIV",
+      url: "https://www.pixiv.net/users/35461216",
+      code: "SOCIAL_02"
+    }
+  ],
+
+  works: [
+    {
+      title: "Artwork 01",
+      category: "Illustration",
+      image: "assets/work-01.jpg",
+      number: "001"
+    },
+    {
+      title: "Artwork 02",
+      category: "Illustration",
+      image: "assets/work-02.jpg",
+      number: "002"
+    },
+    {
+      title: "Comic 01",
+      category: "Comic",
+      image: "assets/work-03.jpg",
+      number: "003"
+    },
+    {
+      title: "Artwork 04",
+      category: "Other",
+      image: "assets/work-04.jpg",
+      number: "004"
+    }
+  ],
+
+  fanart: [
+    {
+      title: "Fanart 01",
+      image: "assets/fanart-01.jpg"
+    },
+    {
+      title: "Fanart 02",
+      image: "assets/fanart-02.jpg"
+    },
+    {
+      title: "Fanart 03",
+      image: "assets/fanart-03.jpg"
+    },
+    {
+      title: "Fanart 04",
+      image: "assets/fanart-04.jpg"
+    }
+  ],
+
+  support: [
+    {
+      name: "PIXIV FANBOX",
+      description: "Support my work and follow updates.",
+      url: "https://pacasaiko.fanbox.cc/",
+      symbol: "F",
+      code: "01"
+    },
+    {
+      name: "PATREON",
+      description: "Support my creative projects.",
+      url: "https://www.patreon.com/cw/Paca3150",
+      symbol: "P",
+      code: "02"
+    },
+    {
+      name: "GANKNOW",
+      description: "Follow and support my content.",
+      url: "https://ganknow.com/paca3150",
+      symbol: "G",
+      code: "03"
+    },
+    {
+      name: "PIXIV",
+      description: "Explore illustrations and artwork.",
+      url: "https://www.pixiv.net/users/35461216",
+      symbol: "P",
+      code: "04"
     }
   ]
 };

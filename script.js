@@ -1,126 +1,277 @@
+
 (() => {
   "use strict";
+
   const config = window.SITE_CONFIG || {};
-  const $ = (id) => document.getElementById(id);
-  const DEFAULT_IMAGE = "assets/Profineimage.png";
+  const $ = id => document.getElementById(id);
 
-  const safeUrl = (value) => {
+  const safeUrl = value => {
     try {
-      const url = new URL(value, window.location.href);
-      return ["http:", "https:"].includes(url.protocol) ? url.href : "#";
-    } catch { return "#"; }
-  };
-
-  const encodeAssetPath = (path) => {
-    if (!path) return DEFAULT_IMAGE;
-    return encodeURI(path);
-  };
-
-  const applyImageWithFallback = (imgEl, srcValue) => {
-    const targetSrc = encodeAssetPath(srcValue || DEFAULT_IMAGE);
-    imgEl.onerror = () => {
-      if (imgEl.dataset.fallbackApplied) return;
-      imgEl.dataset.fallbackApplied = "1";
-      imgEl.src = encodeAssetPath(DEFAULT_IMAGE);
-    };
-    imgEl.src = targetSrc;
-  };
-
-  const makeLink = (url, className, label) => {
-    const a = document.createElement("a");
-    a.href = safeUrl(url);
-    a.className = className;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", label);
-    return a;
-  };
-
-  $("creatorName").textContent = config.creatorName || "Creator";
-  $("footerName").textContent = config.creatorName || "Creator";
-  $("tagline").textContent = config.tagline || "";
-  $("year").textContent = new Date().getFullYear();
-  applyImageWithFallback($("avatar"), config.avatar || DEFAULT_IMAGE);
-
-  const socials = $("socialLinks");
-  (config.socials || []).forEach(item => {
-    const a = makeLink(item.url, "social-link", item.name);
-    const symbol = document.createElement("span");
-    symbol.className = "social-symbol";
-    symbol.textContent = item.symbol || "↗";
-    const text = document.createElement("span");
-    text.textContent = item.label || item.name;
-    a.append(symbol, text);
-    socials.append(a);
-  });
-
-  const featured = config.featured || {};
-  $("featuredTitle").textContent = featured.title || "Featured";
-  $("featuredDescription").textContent = featured.description || "";
-  applyImageWithFallback($("featuredImage"), featured.image || DEFAULT_IMAGE);
-  $("featuredImageLink").href = safeUrl(featured.url);
-  $("featuredAction").href = safeUrl(featured.url);
-
-  const list = $("linkList");
-  const links = config.links || [];
-  $("linkCount").textContent = `${String(links.length).padStart(2, "0")} LINKS`;
-  links.forEach(item => {
-    const a = makeLink(item.url, "link-card", `เปิด ${item.title}`);
-    const icon = document.createElement("span");
-    icon.className = "link-icon";
-    if (item.image) {
-      const img = document.createElement("img");
-      applyImageWithFallback(img, item.image);
-      img.alt = "";
-      icon.append(img);
-    } else {
-      icon.textContent = item.symbol || "↗";
-      if ((item.symbol || "").length > 3) icon.style.fontSize = "10px";
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
+    } catch {
+      return "#";
     }
-    const copy = document.createElement("span");
-    copy.className = "link-copy";
-    const title = document.createElement("strong");
-    title.textContent = item.title || "Untitled link";
-    const description = document.createElement("small");
-    description.textContent = item.description || "";
-    copy.append(title, description);
-    const arrow = document.createElement("span");
-    arrow.className = "link-arrow";
-    arrow.textContent = "↗";
-    a.append(icon, copy, arrow);
-    list.append(a);
-  });
-
-  const toast = (message) => {
-    $("toast").textContent = message;
-    $("toast").classList.add("show");
-    window.clearTimeout(toast.timer);
-    toast.timer = window.setTimeout(() => $("toast").classList.remove("show"), 2200);
   };
 
-  $("themeToggle").addEventListener("click", () => {
-    document.documentElement.classList.toggle("light");
-    const isLight = document.documentElement.classList.contains("light");
-    document.querySelector('meta[name="theme-color"]').content = isLight ? "#f2f1f7" : "#11121a";
-    try { localStorage.setItem("xter-theme", isLight ? "light" : "dark"); } catch {}
+  const make = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+
+  const setImage = (img, source) => {
+    img.src = source || "";
+    img.onerror = () => {
+      img.style.display = "none";
+      img.parentElement?.classList.add("image-unavailable");
+    };
+  };
+
+  // CREATOR INFORMATION
+  $("creatorName").textContent = config.creatorName || "Paca3150";
+  $("heroDescription").textContent = config.description || "";
+  $("creatorBio").textContent = config.description || "";
+  $("heroHandle").textContent = config.handle || "@Pacasaiko";
+  $("profileHandle").textContent = config.handle || "@Pacasaiko";
+  $("year").textContent = new Date().getFullYear();
+
+  document.title = `${config.creatorName || "Paca3150"} // DIGITAL ARCHIVE`;
+
+  const profileImage = config.profileImage || "assets/Profineimage.png";
+  setImage($("heroImage"), profileImage);
+  setImage($("profileImage"), profileImage);
+
+  // WORKS GALLERY
+  const works = config.works || [];
+  const workGrid = $("workGrid");
+  const workFilters = $("workFilters");
+
+  const categories = [
+    "ALL",
+    ...new Set(works.map(item => item.category).filter(Boolean))
+  ];
+
+  function openPreview(item) {
+    $("lightboxImage").src = item.image;
+    $("lightboxImage").alt = item.title || "Artwork";
+    $("lightboxTitle").textContent = item.title || "Untitled";
+    $("lightbox").classList.add("open");
+    $("lightbox").setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+  }
+
+  function renderWorks(category = "ALL") {
+    workGrid.innerHTML = "";
+
+    const filtered = category === "ALL"
+      ? works
+      : works.filter(item => item.category === category);
+
+    $("workCount").textContent =
+      `${String(filtered.length).padStart(2, "0")} ITEMS`;
+
+    filtered.forEach((item, index) => {
+      const card = make("button", "work-card");
+      card.type = "button";
+
+      const media = make("div", "work-media");
+      const image = make("img");
+      image.src = item.image;
+      image.alt = item.title || "Artwork";
+      image.loading = "lazy";
+
+      image.onerror = () => {
+        image.style.display = "none";
+        media.classList.add("image-unavailable");
+        media.append(make("span", "", "IMAGE NOT FOUND"));
+      };
+
+      const overlay = make("span", "work-open", "↗");
+      const meta = make("div", "work-meta");
+      const number = make(
+        "span",
+        "work-number",
+        `NO. ${item.number || String(index + 1).padStart(3, "0")}`
+      );
+
+      const categoryLabel = make(
+        "span",
+        "work-category",
+        item.category || "ARTWORK"
+      );
+
+      meta.append(number, categoryLabel);
+
+      const title = make("h3", "work-title", item.title || "Untitled");
+      media.append(image, overlay);
+      card.append(media, meta, title);
+
+      card.addEventListener("click", () => {
+        if (image.naturalWidth > 0) openPreview(item);
+      });
+
+      workGrid.append(card);
+    });
+
+    if (!filtered.length) {
+      workGrid.append(make("p", "empty-state", "NO DATA IN THIS CATEGORY."));
+    }
+  }
+
+  categories.forEach((category, index) => {
+    const button = make(
+      "button",
+      index === 0 ? "filter-button active" : "filter-button",
+      category
+    );
+
+    button.type = "button";
+    button.addEventListener("click", () => {
+      workFilters.querySelectorAll("button").forEach(item => {
+        item.classList.remove("active");
+      });
+      button.classList.add("active");
+      renderWorks(category);
+    });
+
+    workFilters.append(button);
   });
+
+  renderWorks();
+
+  // FANART GALLERY
+  const fanartGrid = $("fanartGrid");
+
+  (config.fanart || []).forEach((item, index) => {
+    const card = make("button", "fanart-card");
+    card.type = "button";
+
+    const image = make("img");
+    image.src = item.image;
+    image.alt = item.title || "Fanart";
+    image.loading = "lazy";
+
+    image.onerror = () => {
+      image.style.display = "none";
+      card.classList.add("image-unavailable");
+      card.append(make("span", "", "IMAGE NOT FOUND"));
+    };
+
+    const label = make(
+      "span",
+      "fanart-label",
+      `FANART // ${String(index + 1).padStart(2, "0")}`
+    );
+
+    card.append(image, label);
+
+    card.addEventListener("click", () => {
+      if (image.naturalWidth > 0) openPreview(item);
+    });
+
+    fanartGrid.append(card);
+  });
+
+  // SKILLS
+  const skillList = $("skillList");
+
+  (config.skills || []).forEach(skill => {
+    const item = make("span", "skill-tag", skill);
+    skillList.append(item);
+  });
+
+  // SOCIAL LINKS
+  const profileSocials = $("profileSocials");
+
+  (config.socials || []).forEach(item => {
+    const link = make("a", "social-link");
+    link.href = safeUrl(item.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.append(
+      make("span", "social-code", item.code || "SOCIAL"),
+      make("strong", "", item.name),
+      make("span", "social-arrow", "↗")
+    );
+
+    profileSocials.append(link);
+  });
+
+  // SUPPORT LINKS
+  const supportGrid = $("supportGrid");
+
+  (config.support || []).forEach(item => {
+    const link = make("a", "support-card");
+    link.href = safeUrl(item.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    const top = make("div", "support-top");
+    top.append(
+      make("span", "support-code", `ACCESS_${item.code || "00"}`),
+      make("span", "support-arrow", "↗")
+    );
+
+    const symbol = make("div", "support-symbol", item.symbol || "◈");
+    const title = make("h3", "", item.name);
+    const description = make("p", "", item.description || "");
+    const action = make("span", "support-action", "OPEN CHANNEL →");
+
+    link.append(top, symbol, title, description, action);
+    supportGrid.append(link);
+  });
+
+  // LIGHTBOX
+  function closePreview() {
+    $("lightbox").classList.remove("open");
+    $("lightbox").setAttribute("aria-hidden", "true");
+    $("lightboxImage").src = "";
+    document.body.classList.remove("modal-open");
+  }
+
+  $("lightboxClose").addEventListener("click", closePreview);
+
+  $("lightbox").addEventListener("click", event => {
+    if (event.target === $("lightbox")) closePreview();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closePreview();
+  });
+
+  // MOBILE MENU
+  $("menuToggle").addEventListener("click", () => {
+    $("mainNav").classList.toggle("open");
+  });
+
+  $("mainNav").querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      $("mainNav").classList.remove("open");
+    });
+  });
+
+  // THEME
+  const themeToggle = $("themeToggle");
+
   try {
-    if (localStorage.getItem("xter-theme") === "light") {
+    if (localStorage.getItem("paca3150-theme") === "light") {
       document.documentElement.classList.add("light");
-      document.querySelector('meta[name="theme-color"]').content = "#f2f1f7";
     }
   } catch {}
 
-  $("shareButton").addEventListener("click", async () => {
-    const shareData = { title: document.title, text: config.tagline || "Support my work", url: location.href };
+  themeToggle.addEventListener("click", () => {
+    document.documentElement.classList.toggle("light");
+
+    const theme = document.documentElement.classList.contains("light")
+      ? "light"
+      : "dark";
+
     try {
-      if (navigator.share) await navigator.share(shareData);
-      else if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(location.href);
-        toast("คัดลอกลิงก์เว็บไซต์แล้ว");
-      } else toast("คัดลอก URL จากแถบที่อยู่ได้เลย");
-    } catch (error) {
-      if (error.name !== "AbortError") toast("ไม่สามารถแชร์ได้ในขณะนี้");
-    }
+      localStorage.setItem("paca3150-theme", theme);
+    } catch {}
   });
+
 })();

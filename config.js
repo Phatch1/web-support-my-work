@@ -56,8 +56,8 @@ window.SITE_CONFIG = {
 
   fanart: [
     {
-      title: "Fanart 01",
-      image: "assets/fanart-01.jpg"
+      title: "Malfoy",
+      image: "assets/150359705_p0.png"
     },
     {
       title: "Fanart 02",

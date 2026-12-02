@@ -29,10 +29,10 @@ window.SITE_CONFIG = {
 
   works: [
     {
-      title: "Artwork 01",
+      title: "バニーガールからのご褒美 (COMING SOON)", 
       category: "Illustration",
-      image: "assets/work-01.jpg",
-      number: "001"
+      image: "assets/150558234_p0.png",
+      number: "001",
     },
     {
       title: "Artwork 02",

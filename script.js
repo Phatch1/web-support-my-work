@@ -54,13 +54,33 @@
   ];
 
   function openPreview(item) {
-    $("lightboxImage").src = item.image;
-    $("lightboxImage").alt = item.title || "Artwork";
-    $("lightboxTitle").textContent = item.title || "Untitled";
-    $("lightbox").classList.add("open");
-    $("lightbox").setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
+  $("lightboxImage").src = item.image;
+  $("lightboxImage").alt = item.title || "Artwork";
+  $("lightboxTitle").textContent = item.title || "Untitled";
+
+  const lightbox = $("lightbox");
+
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("modal-open");
+
+  // WORK LINK
+  const existingLink = $("lightboxTitle").parentElement
+    .querySelector(".lightbox-external-link");
+
+  existingLink?.remove();
+
+  if (item.url) {
+    const link = make("a", "lightbox-external-link", "VIEW ORIGINAL ↗");
+
+    link.href = safeUrl(item.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    $("lightboxTitle").after(link);
   }
+}
 
   function renderWorks(category = "ALL") {
     workGrid.innerHTML = "";
@@ -109,7 +129,14 @@
       card.append(media, meta, title);
 
       card.addEventListener("click", () => {
-        if (image.naturalWidth > 0) openPreview(item);
+        if (item.url) {
+          window.open(safeUrl(item.url), "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        if (image.naturalWidth > 0) {
+          openPreview(item);
+        }
       });
 
       workGrid.append(card);

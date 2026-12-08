@@ -84,10 +84,11 @@ window.SITE_CONFIG = {
   
 support: [
   {
-    name: "PIXIV FANBOX",
-    description: "Support my work and follow updates.",
-    url: "https://pacasaiko.fanbox.cc/",
-    logo: "assets/logos/Pixiv_FANBOX_(Icon).svg",
+   
+    name: "PIXIV",
+    description: "Explore illustrations and artwork.",
+    url: "https://www.pixiv.net/users/35461216",
+    logo: "assets/logos/pixivlogo.svg",
     code: "01"
   },
   {
@@ -101,14 +102,14 @@ support: [
     name: "GANKNOW",
     description: "Follow and support my content.",
     url: "https://ganknow.com/paca3150",
-    logo: "assets/logos/gankglobal_logo.jpg",
+    logo: "assets/logos/gankglobal_logo.png",
     code: "03"
   },
   {
-    name: "PIXIV",
-    description: "Explore illustrations and artwork.",
-    url: "https://www.pixiv.net/users/35461216",
-    logo: "assets/logos/Pixiv-Symbol.png",
+    name: "PIXIV FANBOX",
+    description: "Support my work and follow updates.",
+    url: "https://pacasaiko.fanbox.cc/",
+    logo: "assets/logos/Pixiv_FANBOX_(Icon).svg",
     code: "04"
   }
 ]

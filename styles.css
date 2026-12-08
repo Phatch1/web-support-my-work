@@ -1,4 +1,5 @@
-:root {
+
+       :root {
   color-scheme: dark;
   --bg: #080d18;
   --bg-soft: #0d1524;
@@ -1329,4 +1330,231 @@ html {
 ::selection {
   background: #398bff;
   color: #ffffff;
+}
+
+
+
+
+/* =========================================
+   PACA3150 // NSFW CONTENT SYSTEM
+========================================= */
+
+/* NSFW Thumbnail Blur */
+
+.nsfw-content img {
+  filter: blur(18px);
+  transform: scale(1.08);
+  transition: filter .35s ease, transform .35s ease;
+}
+
+.nsfw-content:hover img {
+  filter: blur(12px);
+}
+
+/* NSFW Warning Overlay */
+
+.nsfw-content::after {
+  content: "CONTENT WARNING";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  background: rgba(5, 10, 20, .25);
+
+  color: #ffffff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  pointer-events: none;
+}
+
+/* NSFW Badge */
+
+.nsfw-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+
+  padding: 7px 11px;
+
+  background: #d92f55;
+  border: 1px solid #ff6483;
+
+  color: #ffffff;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  box-shadow: 0 0 12px rgba(217, 47, 85, .4);
+}
+
+/* NSFW Card Hover */
+
+.work-card:has(.nsfw-badge):hover {
+  border-color: #d92f55;
+}
+
+.fanart-card:has(.nsfw-badge):hover {
+  border-color: #d92f55;
+}
+
+/* NSFW Filter */
+
+.filter-button[data-category="NSFW"] {
+  color: #ff6483;
+}
+
+.filter-button[data-category="NSFW"]:hover,
+.filter-button[data-category="NSFW"].active {
+  border-color: #d92f55;
+  background: rgba(217, 47, 85, .1);
+  color: #ff6483;
+}
+
+/* Light Mode */
+
+:root.light .nsfw-badge {
+  background: #c51e45;
+  color: #ffffff;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .nsfw-badge {
+    top: 7px;
+    left: 7px;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   LIGHTBOX NSFW WARNING
+========================================= */
+
+.lightbox-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.lightbox-image-container #lightboxImage {
+  transition: filter .35s ease, transform .35s ease;
+}
+
+.lightbox-image-container #lightboxImage.nsfw-blurred {
+  filter: blur(22px);
+  transform: scale(1.03);
+}
+
+.lightbox-image-container #lightboxImage.is-revealed {
+  filter: none;
+  transform: scale(1);
+}
+
+.nsfw-warning {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(5, 10, 22, .76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nsfw-warning[hidden] {
+  display: none !important;
+}
+
+.nsfw-warning-panel {
+  width: min(100%, 390px);
+  padding: 30px 24px;
+  text-align: center;
+  background: rgba(13, 24, 43, .97);
+  border: 1px solid rgba(57, 139, 255, .4);
+  border-radius: 14px;
+  box-shadow: 0 0 35px rgba(0, 100, 255, .18);
+}
+
+.nsfw-warning-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  color: #ff7187;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 107, 129, .5);
+  border-radius: 12px;
+  background: rgba(255, 70, 100, .1);
+}
+
+.nsfw-warning-label {
+  margin-bottom: 10px;
+  color: #ff7187;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.nsfw-warning-panel h3 {
+  margin: 0 0 12px;
+  color: #edf5ff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.nsfw-warning-panel p {
+  margin: 0 0 22px;
+  color: #a7b7ce;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.nsfw-reveal-button {
+  width: 100%;
+  padding: 13px 18px;
+  color: #fff;
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2878ed, #1653b8);
+  border: 1px solid rgba(100, 170, 255, .5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.nsfw-reveal-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(57, 139, 255, .35);
+}
+
+.nsfw-warning-footer {
+  margin-top: 18px;
+  color: #627792;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+  .nsfw-warning-panel {
+    padding: 24px 18px;
+  }
 }

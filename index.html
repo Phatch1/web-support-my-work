@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -190,12 +189,70 @@
     <span>© <span id="year"></span> PACA3150</span>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button id="lightboxClose" aria-label="Close preview">×</button>
-    <div class="lightbox-meta">ARCHIVE VIEWER // IMAGE PREVIEW</div>
-    <img id="lightboxImage" src="" alt="">
-    <div class="lightbox-title" id="lightboxTitle"></div>
+  
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+
+  <button
+    id="lightboxClose"
+    type="button"
+    aria-label="Close preview"
+  >×</button>
+
+  <div class="lightbox-meta">
+    ARCHIVE VIEWER // IMAGE PREVIEW
   </div>
+
+  <div class="lightbox-image-container">
+
+    <img
+      id="lightboxImage"
+      src=""
+      alt=""
+    >
+
+    <!-- NSFW WARNING -->
+    <div
+      id="lightboxWarning"
+      class="nsfw-warning"
+      hidden
+    >
+      <div class="nsfw-warning-panel">
+
+        <div class="nsfw-warning-icon">18+</div>
+
+        <div class="nsfw-warning-label">
+          CONTENT RESTRICTION // NSFW
+        </div>
+
+        <h3>CONTENT WARNING</h3>
+
+        <p>
+          ภาพนี้อาจมีเนื้อหาสำหรับผู้ใหญ่
+          โปรดยืนยันก่อนเปิดดูภาพ
+        </p>
+
+        <button
+          id="lightboxReveal"
+          class="nsfw-reveal-button"
+          type="button"
+        >
+          <span>◈</span> แสดงภาพ
+        </button>
+
+        <div class="nsfw-warning-footer">
+          PACA3150 // VIEWER PROTECTION
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lightbox-title" id="lightboxTitle"></div>
+
+</div>
+
 
   <script src="config.js"></script>
   <script src="script.js"></script>

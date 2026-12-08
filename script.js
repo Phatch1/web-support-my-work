@@ -14,6 +14,14 @@
     }
   };
 
+  // NSFW CONTENT SYSTEM
+
+
+  function allowNsfw(item) {
+    return true;
+  }
+
+
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -50,44 +58,52 @@
 
   const categories = [
     "ALL",
-    ...new Set(works.map(item => item.category).filter(Boolean))
+    ...new Set(works.map(item => item.category).filter(Boolean)),
+    ...(works.some(item => item.nsfw) ? ["NSFW"] : [])
   ];
 
+
   function openPreview(item) {
-  $("lightboxImage").src = item.image;
-  $("lightboxImage").alt = item.title || "Artwork";
-  $("lightboxTitle").textContent = item.title || "Untitled";
+    $("lightboxImage").src = item.image;
+    $("lightboxImage").alt = item.title || "Artwork";
+    $("lightboxTitle").textContent = item.title || "Untitled";
 
-  const lightbox = $("lightbox");
+    // NSFW WARNING SYSTEM
+    setupNsfwPreview(item);
 
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
+    const lightbox = $("lightbox");
 
-  document.body.classList.add("modal-open");
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
 
-  // WORK LINK
-  const existingLink = $("lightboxTitle").parentElement
-    .querySelector(".lightbox-external-link");
+    document.body.classList.add("modal-open");
 
-  existingLink?.remove();
+    // WORK LINK
+    const existingLink = $("lightboxTitle").parentElement
+      .querySelector(".lightbox-external-link");
 
-  if (item.url) {
-    const link = make("a", "lightbox-external-link", "VIEW ORIGINAL ↗");
+    existingLink?.remove();
 
-    link.href = safeUrl(item.url);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    if (item.url) {
+      const link = make("a", "lightbox-external-link", "VIEW ORIGINAL ↗");
 
-    $("lightboxTitle").after(link);
+      link.href = safeUrl(item.url);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      $("lightboxTitle").after(link);
+    }
   }
-}
+
 
   function renderWorks(category = "ALL") {
     workGrid.innerHTML = "";
 
     const filtered = category === "ALL"
       ? works
-      : works.filter(item => item.category === category);
+      : category === "NSFW"
+        ? works.filter(item => item.nsfw)
+        : works.filter(item => item.category === category);
 
     $("workCount").textContent =
       `${String(filtered.length).padStart(2, "0")} ITEMS`;
@@ -97,6 +113,17 @@
       card.type = "button";
 
       const media = make("div", "work-media");
+      if (item.nsfw) {
+        media.classList.add("nsfw-content");
+
+        const warning = make(
+          "span",
+          "nsfw-badge",
+          "18+ / NSFW"
+        );
+
+        media.append(warning);
+      }
       const image = make("img");
       image.src = item.image;
       image.alt = item.title || "Artwork";
@@ -129,8 +156,15 @@
       card.append(media, meta, title);
 
       card.addEventListener("click", () => {
+
+        if (!allowNsfw(item)) return;
+
         if (item.url) {
-          window.open(safeUrl(item.url), "_blank", "noopener,noreferrer");
+          window.open(
+            safeUrl(item.url),
+            "_blank",
+            "noopener,noreferrer"
+          );
           return;
         }
 
@@ -138,7 +172,6 @@
           openPreview(item);
         }
       });
-
       workGrid.append(card);
     });
 
@@ -153,6 +186,8 @@
       index === 0 ? "filter-button active" : "filter-button",
       category
     );
+
+    button.dataset.category = category;
 
     button.type = "button";
     button.addEventListener("click", () => {
@@ -195,7 +230,13 @@
     card.append(image, label);
 
     card.addEventListener("click", () => {
-      if (image.naturalWidth > 0) openPreview(item);
+
+      if (!allowNsfw(item)) return;
+
+      if (image.naturalWidth > 0) {
+        openPreview(item);
+      }
+
     });
 
     fanartGrid.append(card);
@@ -287,7 +328,7 @@
     if (localStorage.getItem("paca3150-theme") === "light") {
       document.documentElement.classList.add("light");
     }
-  } catch {}
+  } catch { }
 
   themeToggle.addEventListener("click", () => {
     document.documentElement.classList.toggle("light");
@@ -298,9 +339,44 @@
 
     try {
       localStorage.setItem("paca3150-theme", theme);
-    } catch {}
+    } catch { }
   });
 
+
+  /* =========================================
+     NSFW IMAGE PREVIEW SYSTEM
+  ========================================= */
+
+  const setupNsfwPreview = (item) => {
+    const image = $("lightboxImage");
+    const warning = $("lightboxWarning");
+    const revealButton = $("lightboxReveal");
+
+    if (!image || !warning || !revealButton) return;
+
+    const isNsfw = item?.nsfw === true;
+
+    // Reset previous image state
+    image.classList.remove("nsfw-blurred", "is-revealed");
+
+    // Reset warning
+    warning.hidden = !isNsfw;
+
+    // Remove previous button event
+    revealButton.onclick = null;
+
+    if (!isNsfw) return;
+
+    // Blur image
+    image.classList.add("nsfw-blurred");
+
+    // Reveal image after confirmation
+    revealButton.onclick = () => {
+      image.classList.remove("nsfw-blurred");
+      image.classList.add("is-revealed");
+      warning.hidden = true;
+    };
+  };
 
 
 
@@ -336,4 +412,7 @@
   window.addEventListener("resize", updateScrollProgress);
   updateScrollProgress();
 
-})();
+
+
+
+})()

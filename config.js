@@ -33,43 +33,51 @@ window.SITE_CONFIG = {
       category: "Illustration",
       image: "assets/150558234_p0.png",
       number: "001",
+      nsfw: true
     },
     {
       title: "Artwork 02",
       category: "Illustration",
       image: "assets/work-02.jpg",
       number: "002"
+     
     },
     {
       title: "Comic 01",
       category: "Comic",
       image: "assets/work-03.jpg",
-      number: "003"
+      number: "003",
+      nsfw: false
     },
     {
       title: "Artwork 04",
       category: "Other",
       image: "assets/work-04.jpg",
-      number: "004"
+      number: "004",
+      nsfw: false
     }
   ],
 
   fanart: [
     {
       title: "Malfoy",
-      image: "assets/150359705_p0.png"
+      image: "assets/150359705_p0.png",
+      nsfw: false
     },
     {
       title: "Fanart 02",
-      image: "assets/fanart-02.jpg"
+      image: "assets/fanart-02.jpg",
+      nsfw: false
     },
     {
       title: "Fanart 03",
-      image: "assets/fanart-03.jpg"
+      image: "assets/fanart-03.jpg",
+      nsfw: false
     },
     {
       title: "Fanart 04",
-      image: "assets/fanart-04.jpg"
+      image: "assets/fanart-04.jpg",
+      nsfw: false
     }
   ],
 
@@ -79,7 +87,9 @@ window.SITE_CONFIG = {
       description: "Support my work and follow updates.",
       url: "https://pacasaiko.fanbox.cc/",
       symbol: "F",
-      code: "01"
+      code: "01",
+      
+      
     },
     {
       name: "PATREON",

@@ -282,12 +282,31 @@
       make("span", "support-code", `ACCESS_${item.code || "00"}`),
       make("span", "support-arrow", "↗")
     );
+    
+    const symbol = make("div", "support-symbol");
 
-    const symbol = make("div", "support-symbol", item.symbol || "◈");
+    if (item.logo) {
+      const logo = make("img", "support-logo");
+
+      logo.src = item.logo;
+     // logo.src = safeUrl(item.logo);
+      logo.alt = `${item.name} logo`;
+      logo.loading = "lazy";
+
+      logo.onerror = () => {
+        logo.remove();
+        symbol.textContent = "◈";
+      };
+
+      symbol.append(logo);
+    } else {
+      symbol.textContent = "◈";
+    }
     const title = make("h3", "", item.name);
     const description = make("p", "", item.description || "");
     const action = make("span", "support-action", "OPEN CHANNEL →");
 
+    //link.append(top, symbol, title, description, action);
     link.append(top, symbol, title, description, action);
     supportGrid.append(link);
   });

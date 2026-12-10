@@ -78,21 +78,35 @@
 
     document.body.classList.add("modal-open");
 
-    // WORK LINK
-    const existingLink = $("lightboxTitle").parentElement
-      .querySelector(".lightbox-external-link");
+    // MULTIPLE SALES / DISTRIBUTION CHANNELS
+    const linksContainer = $("lightboxLinks");
+    linksContainer.innerHTML = "";
 
-    existingLink?.remove();
+    // New format: item.links = [{ name, url, label? }, ...]
+    // Backward compatibility: old item.url becomes a single VIEW ORIGINAL link.
+    const itemLinks = Array.isArray(item.links)
+      ? item.links
+      : (item.url ? [{ name: "VIEW ORIGINAL", url: item.url }] : []);
 
-    if (item.url) {
-      const link = make("a", "lightbox-external-link", "VIEW ORIGINAL ↗");
+    itemLinks.forEach(channel => {
+      if (!channel || !channel.url) return;
 
-      link.href = safeUrl(item.url);
+      const href = safeUrl(channel.url);
+      if (href === "#") return;
+
+      const link = make(
+        "a",
+        "lightbox-channel-link",
+        `${channel.label || channel.name || "OPEN CHANNEL"} ↗`
+      );
+
+      link.href = href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      linksContainer.append(link);
+    });
 
-      $("lightboxTitle").after(link);
-    }
+    linksContainer.hidden = itemLinks.length === 0 || !linksContainer.childElementCount;
   }
 
 
@@ -158,15 +172,6 @@
       card.addEventListener("click", () => {
 
         if (!allowNsfw(item)) return;
-
-        if (item.url) {
-          window.open(
-            safeUrl(item.url),
-            "_blank",
-            "noopener,noreferrer"
-          );
-          return;
-        }
 
         if (image.naturalWidth > 0) {
           openPreview(item);

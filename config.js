@@ -29,18 +29,43 @@ window.SITE_CONFIG = {
 
   works: [
     {
-      title: "バニーガールからのご褒美 (COMING SOON)", 
+      title: "バニーガールからのご褒美 (COMING SOON)",
       category: "Illustration",
       image: "assets/150558234_p0.png",
       number: "001",
-      nsfw: true
+      nsfw: true,
+       links: [
+        {
+          name: "PIXIV",
+          url: "https://www.pixiv.net/artworks/150558234"
+        }
+      ]
     },
     {
-      title: "Artwork 02",
+      title: "ホシノのお仕置き",
       category: "Illustration",
-      image: "assets/work-02.jpg",
-      number: "002"
-     
+      image: "assets/Hoshino.png",
+      number: "002",
+      nsfw: true,
+       links: [
+        {
+          name: "PIXIV",
+          url: "https://www.pixiv.net/artworks/150754091"
+        },
+        {
+          name: "PATREON",
+          url: "https://www.patreon.com/Paca3150/posts/hoshinonooshi-ki-172098556"
+        },
+        {
+          name: "GANKNOW",
+          url: "https://ganknow.com/post/2c3c3d8d-545a-421c-9e89-7a79c7391dad"
+        },
+        {
+          name: "FANBOX",
+          url: "https://www.fanbox.cc/@pacasaiko/posts/12752457"
+        }
+      ]
+
     },
     {
       title: "Comic 01",
@@ -81,37 +106,37 @@ window.SITE_CONFIG = {
     }
   ],
 
-  
-support: [
-  {
-   
-    name: "PIXIV",
-    description: "Explore illustrations and artwork.",
-    url: "https://www.pixiv.net/users/35461216",
-    logo: "assets/logos/pixivlogo.svg",
-    code: "01"
-  },
-  {
-    name: "PATREON",
-    description: "Support my creative projects.",
-    url: "https://www.patreon.com/cw/Paca3150",
-    logo: "assets/logos/patreon-icon.svg",
-    code: "02"
-  },
-  {
-    name: "GANKNOW",
-    description: "Follow and support my content.",
-    url: "https://ganknow.com/paca3150",
-    logo: "assets/logos/gankglobal_logo.png",
-    code: "03"
-  },
-  {
-    name: "PIXIV FANBOX",
-    description: "Support my work and follow updates.",
-    url: "https://pacasaiko.fanbox.cc/",
-    logo: "assets/logos/Pixiv_FANBOX_(Icon).svg",
-    code: "04"
-  }
-]
+
+  support: [
+    {
+
+      name: "PIXIV",
+      description: "Explore illustrations and artwork.",
+      url: "https://www.pixiv.net/users/35461216",
+      logo: "assets/logos/pixivlogo.svg",
+      code: "01"
+    },
+    {
+      name: "PATREON",
+      description: "Support my creative projects.",
+      url: "https://www.patreon.com/cw/Paca3150",
+      logo: "assets/logos/patreon-icon.svg",
+      code: "02"
+    },
+    {
+      name: "GANKNOW",
+      description: "Follow and support my content.",
+      url: "https://ganknow.com/paca3150",
+      logo: "assets/logos/gankglobal_logo.png",
+      code: "03"
+    },
+    {
+      name: "PIXIV FANBOX",
+      description: "Support my work and follow updates.",
+      url: "https://pacasaiko.fanbox.cc/",
+      logo: "assets/logos/Pixiv_FANBOX_(Icon).svg",
+      code: "04"
+    }
+  ]
 
 };
